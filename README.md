@@ -1,33 +1,64 @@
 # An audit agent for claims about a model release
 
-Status on 2026-12-13: a plan, a build plan for milestone 1, a first draft of the agent's instructions, and 29 drafted claims for the real case whose answers no person has checked. Nothing is built or run yet.
+## What it is
+
+The audit agent is an AI agent that checks one claim about a model release, such as "run pre-c trained on 126B tokens". It reads the release's records with five read-only tools: list, search, open, calculate, and hand in. It hands in one of three verdicts, confirmed, does not match or cannot tell, with the record lines it relied on.
+
+It is tested first on synthetic records with planted errors, where each right answer is known, and later on real records.
+
+## Where it stands
+
+On 2026-12-13, milestone 1 (synthetic records) is half built.
+
+Works today:
+- The five tools and the checks on a hand-in (`agent/tools.py`).
+- The loop that takes one claim to a finding (`agent/loop.py`), tested only with a scripted stand-in for the model.
+- The generator of a synthetic world and its key (`bench/generate.py`).
+- `make check`: budgets and 31 tests (MEASURED, n=1 run of `make check`).
+
+Not yet:
+- No model has been called. The agent has audited no claim.
+- The scorer `bench/score.py` is not written.
+- There is no result table. No claim about how well the agent works can be made yet.
+- The real case: 29 claims are drafted from the Apertus 1.0 report. Their answers are drafts that no person has checked.
+
+## How to use it
+
+Needs Python 3. Run from this folder.
+
+| Command | What it does | State |
+|---|---|---|
+| `make check` | Checks the word and line budgets and runs the tests. | Works. |
+| `python3 bench/generate.py --seed N` | Writes a synthetic world to `worlds/seed-N/` (records, report, claims) and its key to `keys/seed-N/`. | Works. |
+| `python3 -m agent.loop worlds/seed-N NAME` | Audits every claim of the world and saves transcripts to `runs/NAME/`. | Written, never run for real. Needs `pip install anthropic` and an API key. Calls a paid model. |
+| `python3 bench/score.py` | Scores a run against the key. | Not built. |
+| `make m1` | Scores milestone 1 runs. | Not built. |
+
+## What is where
+
+- `agent/`: the audit agent. `INSTRUCTIONS.md` (its instructions), `tools.py` (its five tools), `loop.py` (its loop).
+- `bench/`: `generate.py`, the synthetic world and key generator.
+- `tests/`: six test files for the files above.
+- `real/apertus-1.0/claims.json`: the 29 claims of the real case.
+- `keys/`: answer keys. `keys/apertus-1.0/draft.json` is git-ignored and is not a key.
+- `check.py`, `Makefile`: `make check`.
+- `worlds/`, `runs/`: written by the commands above; not in the repository yet.
+- `README.md`: this file.
+
+The planning files `ROOTS.md`, `PLAN.md`, `IMPLEMENTATION.md`, `DECISIONS.md`, `DRIFT.md`, `AGENTS.md` and `CLAUDE.md` are listed in `.gitignore`, as are `prior/` and `.claude/`. They exist in my working folder but are not part of the published repository.
+
+## What it cannot do
+
+- It cannot tell whether the records themselves are complete or true. It only checks claims against them.
+- Milestone 1 has twelve synthetic claims. They can show that it works, not how reliable it is.
 
 ## Who did what
 
+"I" am the repository's author. The coding agent is Claude Code. `DECISIONS.md` says, row by row, whose each decision was.
+
 ### Decided by me
 
-From DECISIONS.md, rows 1 to 14, 29, 30, 33 to 46, 48, 51 to 53 and 55:
-
-- The deliverable: a read-only AI agent that audits claims about a model release, and the test that shows how well it works.
-- What is in scope and what is parked.
-- The audit agent gives the verdict. Code is its tool, its answer key or its baseline.
-- The order: synthetic records first, real ones second, the experiment on logged fields last.
-- The budgets for the plan, the instructions and the code.
-- Three verdicts, a fixed list of reasons for "cannot tell", and a hand-in that refuses evidence that does not exist.
-- The lock and its two tests.
-- The six rules for changing the agent's instructions.
-- Three repeats of every scored run.
-- Public records only for the real test. It started from three cases; row 30 replaces them with one.
-- The experiment on logged fields.
-- I commit, as the only author.
-- The working rules in AGENTS.md.
-- The earlier plans are data, not design.
-- Row 29: the dollar estimates are withdrawn from the plan until the project starts.
-- Row 30: the real test is one case, the Apertus 1.0 report against the public W&B project it links, with 29 claims. No answer enters the key before I have checked it at its source.
-- Row 33: the build of milestone 1 is planned in IMPLEMENTATION.md before any code is written, in at most 800 words.
-- Rows 34 to 44: my answers to the eleven questions that file asked. The tests of the tools and of the loop read a small folder that each test builds. Tool descriptions and refusal texts get their own budget of 150 words. `agent/tools.py` may import `os` and `pathlib`; the lock test refuses imports that connect or run a program. `agent/loop.py` takes the client as an argument and imports `anthropic` only for a real run. The call uses `max_tokens` 16,000 and effort high. A world lives in `worlds/seed-N/`, its key in `keys/seed-N/`, and I commit `key.sha256`. `bench/score.py` gets a test. `make m1` only scores; a run is started by `python3 -m agent.loop`. The done-test says "passes".
-- Rows 45 and 46: the model is `claude-opus-5-5`; I alone choose the held-back seed and hand-pick one planted error in it.
-- Row 48: PLAN.md's budget rises to 2,150 words; nothing was cut.
+What to build and in what order; the three verdicts and the reasons for "cannot tell"; the lock; the rules for tuning the instructions; three repeats of every scored run; the model; the real case; and the working rules in AGENTS.md. I commit, as the only author.
 
 ### Checked by me
 
@@ -35,24 +66,11 @@ From DECISIONS.md, rows 1 to 14, 29, 30, 33 to 46, 48, 51 to 53 and 55:
 
 ### Written by the coding agent
 
-The coding agent is Claude Code. It wrote every file listed here.
-
-- ROOTS.md: the text I gave it, saved unchanged. The text itself is the posting's.
-- AGENTS.md: my rules, copied from my brief, and a short section on git and private material. CLAUDE.md: one line that imports AGENTS.md.
-- PLAN.md: the plan.
-- IMPLEMENTATION.md: the build plan for milestone 1: the files to write, in order, each with its test and what it needs first.
-- agent/INSTRUCTIONS.md: the first draft of the audit agent's instructions.
-- DECISIONS.md: the decision log. Rows 15 to 28, 31, 32, 47, 49, 50, 54 and 56 are the coding agent's.
-- DRIFT.md: the drift checks, with the sources they checked.
-- real/apertus-1.0/claims.json: the 29 claims for the real case, quoted from the report. keys/apertus-1.0/draft.json: the coding agent's draft answers. It is not the key.
-- check.py and Makefile: `make check`.
-- .claude/settings.json and .gitignore.
-- README.md: this file.
+Every file in this repository, under my rules and decisions, including the plans, the audit agent's code and instructions, the tests, the drafted claims and draft answers for the real case, and this README.
 
 ## How this repository is run
 
-- ROOTS.md holds the project description from the posting, word for word. Only I edit it. Every task in PLAN.md quotes the words of ROOTS.md it serves, and `make check` verifies that each quote is in ROOTS.md. This keeps the plan tied to what the posting asks for.
-- DRIFT.md holds the drift check. At the end of planning and at the start and end of each milestone the coding agent re-reads ROOTS.md and fills in a table: each part of the two core sentences, what serves it now, the command that shows it and what it printed, and what is missing. This catches a plan that slides away from the posting.
-- DECISIONS.md is an append-only log: date, decision, reason, and whether the decision was mine or the coding agent's. This gives every choice an owner.
-- .claude/settings.json stops the coding agent from running `git commit`, `git push`, `git config` and `gh`, from editing ROOTS.md, and from adding its name to commits. This keeps me the only author of the history. The rules stop the usual forms of these commands; the Claude Code documentation says they are not a security boundary.
-- `make check` runs the word and line budgets and the tests that exist. The budgets: PLAN.md at most 2,150 words, at least half of them on the agent's workflow; IMPLEMENTATION.md at most 800 words; the instructions at most 400 words and seven numbered steps; the tool descriptions and refusal texts at most 150 words in total; a code file over 150 lines needs a line in DECISIONS.md.
+- `ROOTS.md` holds the project description from the posting, word for word. Only I edit it. `make check` verifies that every quote of it in the plan is really in it.
+- `DRIFT.md` holds a check, at each milestone's start and end, that the work still serves the posting.
+- `DECISIONS.md` is an append-only log of decisions, each with its owner.
+- `.claude/settings.json` stops the coding agent from committing, pushing, using `gh` and editing `ROOTS.md`. The Claude Code documentation says such rules are not a security boundary.
