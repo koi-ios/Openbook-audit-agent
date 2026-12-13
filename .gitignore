@@ -1,0 +1,12 @@
+prior/
+real/*/records/
+ROOTS.md
+AGENTS.md
+CLAUDE.md
+PLAN.md
+IMPLEMENTATION.md
+DECISIONS.md
+DRIFT.md
+.claude/
+keys/apertus-1.0/draft.json
+.DS_Store
