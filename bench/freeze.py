@@ -1,6 +1,6 @@
 """Freezes the real records of the Apertus 1.0 case: python3 bench/freeze.py.
 
-Reads, without a login, the public W&B projects that the Apertus 1.0 report links and the branch names of the model
+Reads, without a login, the three public W&B projects named below and the branch names of the model
 on the Hugging Face Hub, and writes them to real/apertus-1.0/records/ as text that is read by line. The source of
 each file, the time of the reading and its sha256 go to real/apertus-1.0/SOURCES.md, outside records/.
 A run list has one line per run, oldest first. A summary holds the keys and values that the API returns for a run,
@@ -22,9 +22,9 @@ API = "https://api.wandb.ai/graphql"
 HUB = "https://huggingface.co/api/models/swiss-ai/Apertus-8B-2509/refs"
 CLIENT = {"User-Agent": "research-client"}
 # A project is (W&B user or team, project name).
-MAIN = ("ischlag", "main-runs-v1")  # the pretraining runs of the 8B and the 70B model
-COOLDOWN = ("epflmlo-epfl", "main-runs-v1-cooldown")
-ABLATION = ("ischlag", "apertus2_baselines")
+MAIN = ("ischlag", "main-runs-v1")  # the pretraining runs of the 8B and the 70B model; the report links it
+COOLDOWN = ("epflmlo-epfl", "main-runs-v1-cooldown")  # the report does not link this project
+ABLATION = ("ischlag", "apertus2_baselines")  # the report links it in Table 3, beside the Apertus 3B model
 SUMMARIES_70B = ["mm9f2fq6", "gmvqfxqs", "7eysyfam"]  # every 8B summary is kept, and these three of the 70B
 CONFIGS = [(MAIN, "gysy6vhy"), (MAIN, "sw53h9jx"), (MAIN, "jislms58"), (MAIN, "s13dqzs0"), (MAIN, "9xla5jlr"),
            (ABLATION, "9i4hktf1")]  # the runs whose config.yaml is kept
