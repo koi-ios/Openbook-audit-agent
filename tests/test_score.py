@@ -1,5 +1,6 @@
 """bench/score.py, on a small world, its key and three stand-in runs written to a temporary folder: the lines it
-gives with their counts, its three refusals, and a claim keyed cannot_tell that the loop ended."""
+gives with their counts, its three refusals, a claim keyed cannot_tell that the loop ended, and a key that is not
+verified."""
 import hashlib
 import json
 import tempfile
@@ -117,6 +118,15 @@ class Score(unittest.TestCase):
                          "tools 2222222222222222, records 3333333333333333, "
                          f"claims {self.hashes['claims'][:16]}; the claims are {claims}")
         self.assertEqual(lines[2:], TABLE.split("\n"))
+
+    def test_a_key_that_says_its_state_is_not_read_as_the_truth(self):
+        key = json.dumps([{**entry, "state": "draft, not verified"} for entry in KEY])
+        (self.keys / "key.json").write_text(key, encoding="utf-8")
+        (self.keys / "key.sha256").write_text(f"{sha256(key)}  keys/seed-0/key.json\n", encoding="utf-8")
+        lines, table = score.score(self.world, self.keys, self.runs), TABLE.replace("FAILS", "DIFFERS IN").split("\n")
+        self.assertEqual(lines[2], "state of the key: draft, not verified. Below, ok means that a finding agrees with "
+                         "the key, not that it is right.")
+        self.assertEqual(lines[3:], table[:2] + table[7:])  # without the four counts and the empty line before them
 
     def test_a_claim_keyed_cannot_tell_that_the_loop_ended_is_outside_the_nine_cells_and_not_ok(self):
         self.assertEqual(score.compare(KEY[4], loop("out_of_steps")), ("ended by the loop", "loop out_of_steps"))
