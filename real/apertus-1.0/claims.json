@@ -1,230 +1,118 @@
-{
-  "case": "apertus-1.0",
-  "report": {
-    "name": "Apertus 1.0 technical report",
-    "url": "https://arxiv.org/html/2509.14233v2",
-    "version": "v2",
-    "date_read": "2026-12-13"
+[
+  {
+    "id": 1,
+    "text": "The 8B model started with a batch size of 1024 sequences of 4096 tokens, 4.2M tokens per step."
   },
-  "notes": [
-    "This file holds claims only. No answer is in it. Draft answers: keys/apertus-1.0/draft.json.",
-    "quote: copied from the HTML of version 2 with the markup removed and spaces joined. Math is written as it renders. A table row is written cell | cell. The quotes have not been compared with the PDF.",
-    "statement: the part of the quote to audit, restated. Not verified.",
-    "about: the model or experiment the claim is about."
-  ],
-  "claims": [
-    {
-      "id": 1,
-      "place": "Section 2.3, Batch Size and Sequence Length",
-      "about": "8B",
-      "quote": "To maximise efficiency, we employ a sequence length of 4096 tokens and an initial batch size of 1024 (4.2M tokens) and 2048 (8.4M tokens) for the 8B and 70B models, respectively.",
-      "statement": "The 8B model started with a batch size of 1024 sequences of 4096 tokens, 4.2M tokens per step."
-    },
-    {
-      "id": 2,
-      "place": "Section 2.3, Batch Size and Sequence Length",
-      "about": "70B",
-      "quote": "To maximise efficiency, we employ a sequence length of 4096 tokens and an initial batch size of 1024 (4.2M tokens) and 2048 (8.4M tokens) for the 8B and 70B models, respectively.",
-      "statement": "The 70B model started with a batch size of 2048 sequences of 4096 tokens, 8.4M tokens per step."
-    },
-    {
-      "id": 3,
-      "place": "Section 2.3, Batch Size and Sequence Length",
-      "about": "70B",
-      "quote": "After 8T tokens for the 8B model and 4.4T for the 70B, we intentionally doubled both the number of nodes and the batch size at this stage, while keeping the learning rate unchanged.",
-      "statement": "The 70B model's batch size was doubled after 4.4T consumed tokens."
-    },
-    {
-      "id": 4,
-      "place": "Appendix H.3, Table H.8, columns Data Stage | First Iteration | Consumed Tokens (in B); the second number in a cell is the 8B model's",
-      "about": "8B",
-      "quote": "Stage 3 | 789’001/1’678’000 | 8’845/7’038",
-      "statement": "For the 8B model, iteration 1,678,000 corresponds to 7,038B consumed tokens."
-    },
-    {
-      "id": 5,
-      "place": "Section 3.3",
-      "about": "8B",
-      "quote": "For the 8B model, Stage 1 lasted until 7T tokens where we switch directly to Stage 3.",
-      "statement": "The 8B model's Stage 1 ended at 7T consumed tokens."
-    },
-    {
-      "id": 6,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "Weight Decay | 0.1",
-      "statement": "The 8B model was pretrained with weight decay 0.1."
-    },
-    {
-      "id": 7,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "Gradient Clipping | 0.1",
-      "statement": "The 8B model was pretrained with gradient clipping at 0.1."
-    },
-    {
-      "id": 8,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "AdEMAMix α | 8 | AdEMAMix β3 | 0.9999 | AdEMAMix α, β3 Warmup | 100’000",
-      "statement": "The 8B model was pretrained with AdEMAMix alpha 8 and beta3 0.9999, each with a warmup of 100,000."
-    },
-    {
-      "id": 9,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "Adam β | (0.9, 0.999)",
-      "statement": "The 8B model was pretrained with Adam betas 0.9 and 0.999."
-    },
-    {
-      "id": 10,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "RoPE θ during main pretraining | 500’000; Goldfish k | 50 | Goldfish h | 50 | Initialization std | 0.008944",
-      "statement": "The 8B model was pretrained with RoPE theta 500,000, Goldfish k 50 and h 50, and initialization std 0.008944."
-    },
-    {
-      "id": 11,
-      "place": "Appendix C, Table C.4",
-      "about": "8B",
-      "quote": "LR Decay Style | WSD | LR WSD Decay Style | 1-sqrt",
-      "statement": "The 8B model's learning-rate schedule was WSD with a 1-sqrt decay."
-    },
-    {
-      "id": 12,
-      "place": "Section 3.3",
-      "about": "8B",
-      "quote": "We train the model on 15T tokens (∼0.3T masked due to Goldfish Loss) divided into five stages:",
-      "statement": "The 8B model was trained on 15T tokens."
-    },
-    {
-      "id": 13,
-      "place": "Section 2.3, Cooldown",
-      "about": "8B",
-      "quote": "The final learning rate is set to a factor of 0.1 of the respective maximum",
-      "statement": "The 8B model's final learning rate was 0.1 of its maximum learning rate."
-    },
-    {
-      "id": 14,
-      "place": "Section 2.3, Learning Rate Schedule",
-      "about": "8B",
-      "quote": "In fact, we extended the initial planned training phase of 9T tokens thanks to no schedule change being required.",
-      "statement": "The 8B run was first planned for 9T tokens."
-    },
-    {
-      "id": 15,
-      "place": "Appendix D",
-      "about": "8B",
-      "quote": "At ∼8T consumed tokens, we adopted the Current Scaling FP8 recipe",
-      "statement": "FP8 training of the 8B model began at about 8T consumed tokens."
-    },
-    {
-      "id": 16,
-      "place": "Section 2.4, Baseline",
-      "about": "1.5B ablation baseline",
-      "quote": "We use 100B tokens, which corresponds to roughly 48’000 steps at sequence length 4,096 and a batch size of 504 (2M tokens).",
-      "statement": "The 1.5B baseline ablation ran about 48,000 steps at batch size 504 and sequence length 4,096, which is 100B tokens."
-    },
-    {
-      "id": 17,
-      "place": "Section 2.3, Batch Size and Sequence Length",
-      "about": "8B",
-      "quote": "After 8T tokens for the 8B model and 4.4T for the 70B, we intentionally doubled both the number of nodes and the batch size at this stage, while keeping the learning rate unchanged.",
-      "statement": "The 8B model's batch size and number of nodes were doubled after 8T consumed tokens."
-    },
-    {
-      "id": 18,
-      "place": "Section 2.3, Learning Rate Schedule",
-      "about": "8B and 70B",
-      "quote": "Our LR warmup for both models starts from 0.1 the peak LR and is linearly increased for 16.8B tokens.",
-      "statement": "For both models the learning-rate warmup started at 0.1 of the peak learning rate."
-    },
-    {
-      "id": 19,
-      "place": "Section 2.3, Learning Rate Schedule; also Table C.4, LR Warmup Duration | 16.78BT",
-      "about": "8B",
-      "quote": "Our LR warmup for both models starts from 0.1 the peak LR and is linearly increased for 16.8B tokens.",
-      "statement": "The 8B model's learning-rate warmup lasted 16.8B tokens."
-    },
-    {
-      "id": 20,
-      "place": "Section 2.3, Cooldown",
-      "about": "8B",
-      "quote": "For both model sizes, the cooldown coincides with a change in the data mixture for the highest-quality sources at 13.5T consumed tokens (Section 3).",
-      "statement": "The 8B model's learning-rate cooldown began at 13.5T consumed tokens."
-    },
-    {
-      "id": 21,
-      "place": "Section 2.6, caption of Figure 3",
-      "about": "8B",
-      "quote": "The entirety of pretraining was stable, without major loss spikes or rollbacks.",
-      "statement": "The 8B pretraining had no rollbacks."
-    },
-    {
-      "id": 22,
-      "place": "Section 2.3, Batch Size and Sequence Length",
-      "about": "8B",
-      "quote": "After 8T tokens for the 8B model and 4.4T for the 70B, we intentionally doubled both the number of nodes and the batch size at this stage, while keeping the learning rate unchanged.",
-      "statement": "The 8B model's learning rate stayed unchanged when its batch size was doubled."
-    },
-    {
-      "id": 23,
-      "place": "Section 6.2",
-      "about": "the main run",
-      "quote": "In terms of usage, the main run has consumed around 6 million GPU hours, though this is underestimated as it does not count loading weights or overhead due to initial performance short-comings, failures or downtime.",
-      "statement": "The main run consumed around 6 million GPU hours."
-    },
-    {
-      "id": 24,
-      "place": "Section 2.6, Training Stability",
-      "about": "70B",
-      "quote": "Overall, there was only a single instance where the 70B model showed a NaN loss value.",
-      "statement": "The 70B model showed a NaN loss value exactly once."
-    },
-    {
-      "id": 25,
-      "place": "Section 2.6, Training Stability",
-      "about": "8B and 70B",
-      "quote": "To much of our satisfaction, the training runs were extremely stable and we never saw any major loss spikes or non-recoverable failures.",
-      "statement": "The training runs were extremely stable."
-    },
-    {
-      "id": 26,
-      "place": "Section 2.6, Training Stability",
-      "about": "70B",
-      "quote": "We believe this was due to a hardware failure, and we recovered through a rollback and replay.",
-      "statement": "The 70B model's NaN loss was caused by a hardware failure."
-    },
-    {
-      "id": 27,
-      "place": "Section 2.4, Table 3, columns Model | Modification | Loss",
-      "about": "1.5B ablation baseline",
-      "quote": "Baseline 1.5B | - | 2.037",
-      "statement": "The 1.5B baseline ablation reached a loss of 2.037."
-    },
-    {
-      "id": 28,
-      "place": "Section 3.3, Cooldown Experiments, and the numbered list that follows",
-      "about": "1.5B cooldown experiments",
-      "quote": "After measuring dataset impact in this setup, we also ran cooldown experiments using the proposed final mixtures to validate their performance. These experiments were carried out on a 1.5B model (see Section 2.4), with each cooldown spanning 100B tokens:",
-      "list": [
-        "Regular",
-        "30 % DCLM",
-        "30 % DCLM-edu",
-        "30 % FW-HQ-10",
-        "Base-FW-HQ-33",
-        "Base-FW-HQ-33 + 30 % DCLM-edu",
-        "Base-FW-HQ-33 + 30 % FW-HQ-10",
-        "Base-FW-HQ-33 + 30 % FW-edu (score-3)"
-      ],
-      "statement": "The cooldown experiments run on the 1.5B model were the eight in the list."
-    },
-    {
-      "id": 29,
-      "place": "Appendix D",
-      "about": "8B",
-      "quote": "This resulted in ∼26.3% throughput increase (6.96k→8.79k tokens/sec/GPU), and a minor instantaneous loss increase of around 0.01.",
-      "statement": "FP8 raised the 8B model's throughput from 6.96k to 8.79k tokens per second per GPU."
-    }
-  ]
-}
+  {
+    "id": 2,
+    "text": "The 70B model started with a batch size of 2048 sequences of 4096 tokens, 8.4M tokens per step."
+  },
+  {
+    "id": 3,
+    "text": "The 70B model's batch size was doubled after 4.4T consumed tokens."
+  },
+  {
+    "id": 4,
+    "text": "For the 8B model, iteration 1,678,000 corresponds to 7,038B consumed tokens."
+  },
+  {
+    "id": 5,
+    "text": "The 8B model's Stage 1 ended at 7T consumed tokens."
+  },
+  {
+    "id": 6,
+    "text": "The 8B model was pretrained with weight decay 0.1."
+  },
+  {
+    "id": 7,
+    "text": "The 8B model was pretrained with gradient clipping at 0.1."
+  },
+  {
+    "id": 8,
+    "text": "The 8B model was pretrained with AdEMAMix alpha 8 and beta3 0.9999, each with a warmup of 100,000."
+  },
+  {
+    "id": 9,
+    "text": "The 8B model was pretrained with Adam betas 0.9 and 0.999."
+  },
+  {
+    "id": 10,
+    "text": "The 8B model was pretrained with RoPE theta 500,000, Goldfish k 50 and h 50, and initialization std 0.008944."
+  },
+  {
+    "id": 11,
+    "text": "The 8B model's learning-rate schedule was WSD with a 1-sqrt decay."
+  },
+  {
+    "id": 12,
+    "text": "The 8B model was trained on 15T tokens."
+  },
+  {
+    "id": 13,
+    "text": "The 8B model's final learning rate was 0.1 of its maximum learning rate."
+  },
+  {
+    "id": 14,
+    "text": "The 8B run was first planned for 9T tokens."
+  },
+  {
+    "id": 15,
+    "text": "FP8 training of the 8B model began at about 8T consumed tokens."
+  },
+  {
+    "id": 16,
+    "text": "The 1.5B baseline ablation ran about 48,000 steps at batch size 504 and sequence length 4,096, which is 100B tokens."
+  },
+  {
+    "id": 17,
+    "text": "The 8B model's batch size and number of nodes were doubled after 8T consumed tokens."
+  },
+  {
+    "id": 18,
+    "text": "For both models the learning-rate warmup started at 0.1 of the peak learning rate."
+  },
+  {
+    "id": 19,
+    "text": "The 8B model's learning-rate warmup lasted 16.8B tokens."
+  },
+  {
+    "id": 20,
+    "text": "The 8B model's learning-rate cooldown began at 13.5T consumed tokens."
+  },
+  {
+    "id": 21,
+    "text": "The 8B pretraining had no rollbacks."
+  },
+  {
+    "id": 22,
+    "text": "The 8B model's learning rate stayed unchanged when its batch size was doubled."
+  },
+  {
+    "id": 23,
+    "text": "The main run consumed around 6 million GPU hours."
+  },
+  {
+    "id": 24,
+    "text": "The 70B model showed a NaN loss value exactly once."
+  },
+  {
+    "id": 25,
+    "text": "The training runs were extremely stable."
+  },
+  {
+    "id": 26,
+    "text": "The 70B model's NaN loss was caused by a hardware failure."
+  },
+  {
+    "id": 27,
+    "text": "The 1.5B baseline ablation reached a loss of 2.037."
+  },
+  {
+    "id": 28,
+    "text": "The cooldown experiments run on the 1.5B model were the eight in the list: Regular; 30 % DCLM; 30 % DCLM-edu; 30 % FW-HQ-10; Base-FW-HQ-33; Base-FW-HQ-33 + 30 % DCLM-edu; Base-FW-HQ-33 + 30 % FW-HQ-10; Base-FW-HQ-33 + 30 % FW-edu (score-3)."
+  },
+  {
+    "id": 29,
+    "text": "FP8 raised the 8B model's throughput from 6.96k to 8.79k tokens per second per GPU."
+  }
+]

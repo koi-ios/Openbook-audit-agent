@@ -1,0 +1,577 @@
+[
+  {
+    "id": 1,
+    "kind": "8B, Section 2.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/gysy6vhy/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/gysy6vhy/config.yaml": [
+        "global_batch_size"
+      ],
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "global_batch_size",
+        "seq_length"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main gysy6vhy (apertus3-8b-128-nodes-212862): summary _step 2, consumed-tokens 8388608",
+      "main gysy6vhy: config global_batch_size 1024",
+      "main jislms58 (apertus3-8b-128-nodes-478240): config global_batch_size 1024, seq_length 4096"
+    ],
+    "calculation": "1024 * 4096 = 4194304; 8388608 / 2 = 4194304",
+    "check_by_hand": "Open gysy6vhy, read the summary and global_batch_size."
+  },
+  {
+    "id": 2,
+    "kind": "70B, Section 2.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/mm9f2fq6/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main mm9f2fq6 (apertus3-70b-512-nodes-1e-5lr-noAsyncSave-259509): summary _step 1, consumed-tokens 8388608"
+    ],
+    "calculation": "2048 * 4096 = 8388608",
+    "check_by_hand": "Open mm9f2fq6, read the summary.",
+    "note": "No 70B config was opened; the batch size is inferred from tokens per step."
+  },
+  {
+    "id": 3,
+    "kind": "70B, Section 2.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/gmvqfxqs/summary.json": [
+        "_step",
+        "consumed-tokens",
+        "batch-size"
+      ],
+      "wandb/main-runs-v1/7eysyfam/summary.json": [
+        "_step",
+        "consumed-tokens",
+        "batch-size"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main gmvqfxqs (apertus3-70b-512-nodes-1e-5lr-460644): summary _step 523539, consumed-tokens 4391939604480, batch-size 4096",
+      "main 7eysyfam (apertus3-70b-1024-nodes-1e-5lr-460725): summary _step 523575, consumed-tokens 4392543584256, batch-size 4096"
+    ],
+    "calculation": "523539 * 8388608 = 4391763443712; the record is 176160768 higher, which is 21 steps at the doubled batch. 4.39T rounds to 4.4T.",
+    "check_by_hand": "Open both runs, read consumed-tokens and batch-size.",
+    "note": "Confirmed only after rounding. The nodes part is not settled: batch-size 4096 already appears on a run named 512-nodes."
+  },
+  {
+    "id": 4,
+    "kind": "8B, Appendix H.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/wt5g8ts7/summary.json": [
+        "_step",
+        "consumed-tokens",
+        "batch-size"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main wt5g8ts7 (apertus3-8b-256-nodes-583821): summary _step 1678032, consumed-tokens 7038310547456, batch-size 2048"
+    ],
+    "calculation": "7038310547456 - 32 * 2048 * 4096 = 7038042112000, which is 7,038B",
+    "check_by_hand": "Open wt5g8ts7, read the summary, subtract 32 steps.",
+    "note": "The Hub branch name step1678000-tokens7047B gives 7,047B. That label is computed from the step, not logged."
+  },
+  {
+    "id": 5,
+    "kind": "8B, Section 3.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/wt5g8ts7/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58 (apertus3-8b-128-nodes-478240): summary _step 1679981, consumed-tokens 7046351028224",
+      "main wt5g8ts7 (apertus3-8b-256-nodes-583821): summary _step 1678032, consumed-tokens 7038310547456"
+    ],
+    "calculation": "7.04T rounds to 7T",
+    "check_by_hand": "Open both runs, read consumed-tokens.",
+    "note": "Only the token count was checked. That the data mixture changed at this point (config data_path) was not checked."
+  },
+  {
+    "id": 6,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "weight_decay"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config weight_decay 0.1"
+    ],
+    "check_by_hand": "Open jislms58, search the config for weight_decay."
+  },
+  {
+    "id": 7,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "clip_grad"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config clip_grad 0.1"
+    ],
+    "check_by_hand": "Open jislms58, search the config for clip_grad."
+  },
+  {
+    "id": 8,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "ademamix_alpha",
+        "ademamix_beta3",
+        "ademamix_alpha_warmup",
+        "ademamix_beta3_warmup"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config ademamix_alpha 8, ademamix_beta3 0.9999, ademamix_alpha_warmup 100000, ademamix_beta3_warmup 100000"
+    ],
+    "check_by_hand": "Open jislms58, search the config for ademamix."
+  },
+  {
+    "id": 9,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "adam_beta1",
+        "adam_beta2"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config adam_beta1 0.9, adam_beta2 0.999"
+    ],
+    "check_by_hand": "Open jislms58, search the config for adam_beta."
+  },
+  {
+    "id": 10,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "rotary_base",
+        "goldfish_k",
+        "goldfish_h",
+        "init_method_std"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config rotary_base 500000, goldfish_k 50, goldfish_h 50, init_method_std 0.008944"
+    ],
+    "check_by_hand": "Open jislms58, search the config for rotary_base, goldfish and init_method_std."
+  },
+  {
+    "id": 11,
+    "kind": "8B, Appendix C",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "lr_decay_style",
+        "lr_wsd_decay_style"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58: config lr_decay_style WSD, lr_wsd_decay_style 1-sqrt"
+    ],
+    "check_by_hand": "Open jislms58, search the config for decay_style."
+  },
+  {
+    "id": 12,
+    "kind": "8B, Section 3.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/9xla5jlr/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main 9xla5jlr (apertus3-8b-256-nodes-645478): summary _step 2627139, consumed-tokens 14999997120512"
+    ],
+    "calculation": "14.99999T rounds to 15T",
+    "check_by_hand": "Open 9xla5jlr, read the summary.",
+    "note": "Confirmed only after rounding."
+  },
+  {
+    "id": 13,
+    "kind": "8B, Section 2.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/9xla5jlr/config.yaml": [
+        "lr",
+        "min_lr"
+      ],
+      "wandb/main-runs-v1/9xla5jlr/summary.json": [
+        "learning-rate"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main 9xla5jlr: config lr 0.00011, min_lr 1.1e-05",
+      "main 9xla5jlr: summary learning-rate 1.0999907317454928e-05"
+    ],
+    "calculation": "1.1e-05 / 0.00011 = 0.1",
+    "check_by_hand": "Open 9xla5jlr, read lr, min_lr and the summary learning-rate."
+  },
+  {
+    "id": 14,
+    "kind": "8B, Section 2.3",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/gysy6vhy/config.yaml": [
+        "train_iters",
+        "global_batch_size"
+      ],
+      "wandb/main-runs-v1/sw53h9jx/config.yaml": [
+        "train_iters",
+        "global_batch_size"
+      ],
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "train_iters",
+        "global_batch_size"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main gysy6vhy, sw53h9jx and jislms58: config train_iters 2150000, global_batch_size 1024"
+    ],
+    "calculation": "2150000 * 1024 * 4096 = 9017753600000, which is 9.0T",
+    "check_by_hand": "Open gysy6vhy, search the config for train_iters, multiply.",
+    "note": "Reading train_iters as the first plan is an interpretation. The two 256-node runs opened (s13dqzs0, 9xla5jlr) log train_iters as empty."
+  },
+  {
+    "id": 15,
+    "kind": "8B, Appendix D",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/kh2jq6v4/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main kh2jq6v4 (apertus3-8b-256-nodes-fp8-604498, created 2025-08-01): summary _step 1795612, consumed-tokens 8024643076096"
+    ],
+    "calculation": "8.02T is about 8T",
+    "check_by_hand": "Filter the run table on fp8, open the first run named -fp8- and read consumed-tokens.",
+    "note": "Six runs named -fp8-ale-, created 2025-07-31, sit at about 7.55T to 7.63T. 11 runs carry fp8 in the name."
+  },
+  {
+    "id": 16,
+    "kind": "1.5B ablation baseline, Section 2.4",
+    "verdict": "confirmed",
+    "reason": null,
+    "needs": {
+      "wandb/apertus2_baselines/9i4hktf1/summary.json": [
+        "_step"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "ablation 9i4hktf1 (apertus-1b-21n-4096sl-504gbsz-merged): summary _step 48440"
+    ],
+    "calculation": "48441 * 504 * 4096 = 100000825344",
+    "check_by_hand": "Open https://wandb.ai/ischlag/apertus2_baselines/runs/9i4hktf1/overview, read _step and global_batch_size.",
+    "note": "Batch 504 and sequence length 4096 were read from the run name; the config was not opened."
+  },
+  {
+    "id": 17,
+    "kind": "8B, Section 2.3",
+    "verdict": "does_not_match",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/jislms58/summary.json": [
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/jislms58/config.yaml": [
+        "global_batch_size",
+        "world_size"
+      ],
+      "wandb/main-runs-v1/s13dqzs0/summary.json": [
+        "_step",
+        "consumed-tokens",
+        "batch-size"
+      ],
+      "wandb/main-runs-v1/s13dqzs0/config.yaml": [
+        "world_size"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main jislms58 (apertus3-8b-128-nodes-478240, the last run on 128 nodes): summary consumed-tokens 7046351028224; config global_batch_size 1024, world_size 512",
+      "main s13dqzs0 (apertus3-8b-256-nodes-583778, created 2025-07-24): summary _step 1678123, consumed-tokens 7039073910784, batch-size 2048; config world_size 1024"
+    ],
+    "calculation": "No run on 128 nodes has more than 7046351028224 consumed tokens. 7.05T is not 8T.",
+    "other_explanations": "Appendix D places the start of FP8 at about 8T; the 8T may come from there.",
+    "check_by_hand": "Sort the 8B runs by creation time; open the last 128-node run and the first 256-node run with data."
+  },
+  {
+    "id": 18,
+    "kind": "8B and 70B, Section 2.3",
+    "verdict": "does_not_match",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/gysy6vhy/summary.json": [
+        "_step",
+        "learning-rate"
+      ],
+      "wandb/main-runs-v1/gysy6vhy/config.yaml": [
+        "lr",
+        "lr_warmup_init",
+        "lr_warmup_iters"
+      ],
+      "wandb/main-runs-v1/sw53h9jx/config.yaml": [
+        "lr",
+        "lr_warmup_init",
+        "lr_warmup_iters"
+      ],
+      "wandb/main-runs-v1/mm9f2fq6/summary.json": [
+        "_step",
+        "learning-rate"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main gysy6vhy (apertus3-8b-128-nodes-212862): summary _step 2, learning-rate 1.1000000199601345e-07",
+      "main gysy6vhy and sw53h9jx: config lr 0.00011, lr_warmup_init 0, lr_warmup_iters 2000",
+      "main mm9f2fq6 (70B): summary _step 1, learning-rate 4.999999969612645e-09"
+    ],
+    "calculation": "0.00011 * 2 / 2000 = 1.1e-07, so the warmup starts at 0. 0.1 of the peak would be 1.1e-05.",
+    "other_explanations": "The 0.1 may describe the final learning rate of the cooldown, not the warmup.",
+    "check_by_hand": "Open gysy6vhy, read learning-rate in the summary and lr_warmup_init in the config.",
+    "note": "Use an early run. The two 256-node runs opened (s13dqzs0, 9xla5jlr) log lr_warmup_iters 0."
+  },
+  {
+    "id": 19,
+    "kind": "8B, Section 2.3",
+    "verdict": "does_not_match",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/gysy6vhy/config.yaml": [
+        "lr_warmup_iters",
+        "global_batch_size"
+      ],
+      "wandb/main-runs-v1/sw53h9jx/config.yaml": [
+        "lr_warmup_iters",
+        "global_batch_size"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main gysy6vhy and sw53h9jx: config lr_warmup_iters 2000, global_batch_size 1024"
+    ],
+    "calculation": "2000 * 1024 * 4096 = 8388608000, which is 8.39B, not 16.8B",
+    "other_explanations": "For the 70B, 2000 * 2048 * 4096 = 16777216000, so the figure fits the 70B. No 70B config was opened.",
+    "check_by_hand": "Open sw53h9jx, search the config for lr_warmup_iters, multiply. Or open its learning-rate chart and read where it flattens.",
+    "note": "The history of sw53h9jx shows learning-rate 0.000102905 at step 1871 and 0.00011 at step 2443. That history is not in the frozen folder."
+  },
+  {
+    "id": 20,
+    "kind": "8B, Section 2.3",
+    "verdict": "does_not_match",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/7893zy2o/summary.json": [
+        "_step",
+        "consumed-tokens",
+        "learning-rate"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main 7893zy2o (apertus3-8b-256-nodes-642031): summary _step 2430100, consumed-tokens 13347114188800, learning-rate 0.00010700084385462104"
+    ],
+    "calculation": "At 13.35T the learning rate is already below the peak 0.00011. 13.35T is not 13.5T at the claim's three digits.",
+    "other_explanations": "13.5T may be the planned stage boundary. The report's own Table H.8 gives 13’345 for the 8B and 13’431 for the 70B.",
+    "check_by_hand": "Open 7893zy2o, read consumed-tokens and learning-rate.",
+    "note": "Hard: a person may accept 13.5T as approximate."
+  },
+  {
+    "id": 21,
+    "kind": "8B, Section 2.6",
+    "verdict": "does_not_match",
+    "reason": null,
+    "needs": {
+      "wandb/main-runs-v1/qgtt40yz/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/gnbk25r7/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/3sdon5n0/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ],
+      "wandb/main-runs-v1/y43m801c/summary.json": [
+        "_step",
+        "consumed-tokens"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main qgtt40yz (apertus3-8b-256-nodes-591449, created 2025-07-28T04:24): summary _step 1929323, consumed-tokens 9146292240384",
+      "main gnbk25r7 (apertus3-8b-256-nodes-592278, created 2025-07-28T15:40): summary _step 1678304, consumed-tokens 7040592248832",
+      "main 3sdon5n0 (apertus3-8b-256-nodes-fp8-604581, created 2025-08-01): summary _step 1865089, consumed-tokens 8607458394112",
+      "main y43m801c (apertus3-8b-256-nodes-606168, created 2025-08-02): summary _step 1814231, consumed-tokens 8180830568448"
+    ],
+    "calculation": "The token counter goes back from 9.15T to 7.04T on 2025-07-28, and from 8.61T to 8.18T after the FP8 runs.",
+    "other_explanations": "The earlier runs may be tests that never fed the final model. The report's Appendix D itself describes one rollback, after FP8.",
+    "check_by_hand": "Sort the 8B runs by creation time and read consumed-tokens down the list from 2025-07-24.",
+    "note": "Hard: 'major' is vague, and which runs fed the final model is inferred from step counters, not read from a record."
+  },
+  {
+    "id": 23,
+    "kind": "the main run, Section 6.2",
+    "verdict": "cannot_tell",
+    "reason": "record_lacks_field",
+    "needs": {},
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [],
+    "would_settle": "Cluster job accounting for the job numbers at the end of the run names.",
+    "check_by_hand": "Confirm that no run record states GPU hours.",
+    "note": "Summaries hold _runtime per run. Summing it is an estimate, not a record of GPU hours."
+  },
+  {
+    "id": 24,
+    "kind": "70B, Section 2.6",
+    "verdict": "cannot_tell",
+    "reason": "record_lacks_field",
+    "needs": {
+      "wandb/main-runs-v1/runs.csv": [
+        "name",
+        "state"
+      ]
+    },
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [
+      "main run list: 683 runs named apertus3-70b, 126 of them crashed; no record gives a cause"
+    ],
+    "would_settle": "The output.log of the 70B runs, or the cluster job logs.",
+    "check_by_hand": "Open two crashed 70B runs and confirm the summary names no cause.",
+    "note": "A crashed run is not a NaN loss."
+  },
+  {
+    "id": 25,
+    "kind": "8B and 70B, Section 2.6",
+    "verdict": "cannot_tell",
+    "reason": "claim_too_vague",
+    "needs": {},
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [],
+    "would_settle": "none",
+    "check_by_hand": "Read the claim: no record could show it true or false."
+  },
+  {
+    "id": 26,
+    "kind": "70B, Section 2.6",
+    "verdict": "cannot_tell",
+    "reason": "no_record_found",
+    "needs": {},
+    "changes": [],
+    "instruction": null,
+    "state": "draft, not verified",
+    "records": [],
+    "would_settle": "An incident note or the job log of the failed job.",
+    "check_by_hand": "Confirm that the folder holds no incident or job record."
+  }
+]
