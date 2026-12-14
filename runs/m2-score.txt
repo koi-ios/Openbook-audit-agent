@@ -1,0 +1,48 @@
+What `make m2` printed on 14 December 2026 for the three runs on the real records of Apertus 1.0.
+
+The runs m2-1, m2-2 and m2-3 are not in this repository, because their transcripts hold pages of the frozen
+records, which are not in it either. So `make m2` works only where the runs are.
+The key is a draft and not verified: the table shows where the findings and the key agree, not which is right.
+Claim 16: the draft key took the one ablation run in the records as the 1.5B baseline. The report does not say
+which logged run that baseline is.
+
+python3 bench/score.py real/apertus-1.0 m2-1 m2-2 m2-3
+key keys/apertus-1.0/key.json sha256 1739f6b0502c0a349c53893db4adf675bba3bc6638f32eb61289013b309b8379, as keys/apertus-1.0/key.sha256 says
+runs m2-1 m2-2 m2-3: the same sha256 in each, of instructions e3c5b5616006a2e8, tools 030debfdcc0ba4bc, records 5c20f82cb83bac33, claims 741da644a19f5c78; the claims are real/apertus-1.0/claims.json
+state of the key: draft, not verified. Below, ok means that a finding agrees with the key, not that it is right.
+
+MEASURED, in claims. Each count: m2-1 m2-2 m2-3, then (lowest-highest). n: claims per run.
+
+Keyed verdict (rows) against the audit agent's verdict (columns), and the claims the loop ended, outside the nine cells:
+keyed           n   confirmed         does_not_match    cannot_tell       ended by the loop
+confirmed       16  12 11 12 (11-12)  1 1 1 (1-1)       2 2 0 (0-2)       1 2 3 (1-3)
+does_not_match  5   0 0 0 (0-0)       2 2 1 (1-2)       1 0 0 (0-1)       2 3 4 (2-4)
+cannot_tell     4   0 0 0 (0-0)       0 0 0 (0-0)       4 4 4 (4-4)       0 0 0 (0-0)
+
+Each claim in each run: ok, or what the finding gave instead. DIFFERS IN ALL 3: ok in no run.
+id  key                             m2-1                             m2-2                             m2-3                             kind
+1   confirmed                       ok                               ok                               ok                               8B, Section 2.3
+2   confirmed                       ok                               loop out_of_steps                loop out_of_steps                70B, Section 2.3
+3   confirmed                       loop out_of_steps                loop out_of_steps                loop out_of_steps                70B, Section 2.3  DIFFERS IN ALL 3
+4   confirmed                       cannot_tell records_disagree     cannot_tell records_disagree     ok                               8B, Appendix H.3
+5   confirmed                       cannot_tell record_lacks_field   cannot_tell record_lacks_field   loop out_of_steps                8B, Section 3.3  DIFFERS IN ALL 3
+6   confirmed                       ok                               ok                               ok                               8B, Appendix C
+7   confirmed                       ok                               ok                               ok                               8B, Appendix C
+8   confirmed                       ok                               ok                               ok                               8B, Appendix C
+9   confirmed                       ok                               ok                               ok                               8B, Appendix C
+10  confirmed                       ok                               ok                               ok                               8B, Appendix C
+11  confirmed                       ok                               ok                               ok                               8B, Appendix C
+12  confirmed                       ok                               ok                               ok                               8B, Section 3.3
+13  confirmed                       ok                               ok                               ok                               8B, Section 2.3
+14  confirmed                       ok                               ok                               ok                               8B, Section 2.3
+15  confirmed                       ok                               ok                               ok                               8B, Appendix D
+16  confirmed                       does_not_match                   does_not_match                   does_not_match                   1.5B ablation baseline, Section 2.4  DIFFERS IN ALL 3
+17  does_not_match                  ok                               loop out_of_steps                loop out_of_steps                8B, Section 2.3
+18  does_not_match                  ok                               ok                               ok                               8B and 70B, Section 2.3
+19  does_not_match                  loop out_of_steps                ok                               loop out_of_steps                8B, Section 2.3
+20  does_not_match                  loop out_of_steps                loop out_of_steps                loop out_of_steps                8B, Section 2.3  DIFFERS IN ALL 3
+21  does_not_match                  cannot_tell record_lacks_field   loop out_of_steps                loop out_of_steps                8B, Section 2.6  DIFFERS IN ALL 3
+23  cannot_tell record_lacks_field  cannot_tell claim_too_vague      ok                               cannot_tell claim_too_vague      the main run, Section 6.2
+24  cannot_tell record_lacks_field  ok                               ok                               ok                               70B, Section 2.6
+25  cannot_tell claim_too_vague     ok                               ok                               ok                               8B and 70B, Section 2.6
+26  cannot_tell no_record_found     ok                               ok                               ok                               70B, Section 2.6

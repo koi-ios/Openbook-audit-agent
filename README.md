@@ -37,7 +37,7 @@ python3 bench/score.py worlds/seed-N NAME
 On 14 December 2026:
 
 - Synthetic records: the worlds, keys and saved runs of seeds 0 and 1 are in the repository. `make m1` scores the three runs of the twelve seed 1 claims. MEASURED, in each of the 3 runs: the agent caught 4 of 4 planted errors and accused none of the 4 claims that the records confirm. Two of the 12 claims failed in every run: it called one true claim false, where the run log contradicts the decision record, and on a vague claim it gave the key's verdict with another reason.
-- Real records: 29 claims from the Apertus 1.0 technical report are drafted in `real/apertus-1.0/claims.json`. None has a checked answer, and the agent has not run on them.
+- Real records: the agent ran three times on 29 claims from the Apertus 1.0 technical report (`real/apertus-1.0/claims.json`), against a frozen copy of public W&B logs (`real/apertus-1.0/SOURCES.md`). The answer key is a draft and not verified, so the score shows agreement with it, not right answers: `runs/m2-score.txt`. The records and the three runs are not in the repository, so `make m2` works only where they are.
 
 ## Limits
 
