@@ -15,8 +15,9 @@ THINKING = {"type": "thinking", "thinking": "The claim names pre-a and a node co
 HAND_IN = {"verdict": "confirmed", "evidence": [{"record": "wandb/pre-a.json", "line": 3, "quote": '"nodes": 32'}],
            "not_checked": "the job log"}
 SETTINGS = {"model": "claude-opus-5-5", "max_tokens": 16000, "output_config": {"effort": "high"},
-            "thinking": {"type": "adaptive", "display": "summarized"},
+            "thinking": {"type": "adaptive", "display": "summarized"}, "cache_control": {"type": "ephemeral"},
             "tool_choice": {"type": "auto", "disable_parallel_tool_use": True}, "tools": tools.DEFINITIONS}
+USAGE = {"input_tokens": 100, "cache_creation_input_tokens": 300, "cache_read_input_tokens": 600, "output_tokens": 50}
 FIVE = ["list_records", "search_records", "open_record", "calculate", "hand_in_finding"]
 IDS = itertools.count(1)
 
@@ -29,8 +30,7 @@ def call(name, **arguments):
 def reply(*content, stop_reason="tool_use"):
     """A reply shaped like the SDK's: its content blocks as returned, and to_dict() for a plain copy of it all."""
     data = {"id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
-            "content": list(content), "stop_reason": stop_reason, "stop_sequence": None,
-            "usage": {"input_tokens": 1000, "output_tokens": 100}}
+            "content": list(content), "stop_reason": stop_reason, "stop_sequence": None, "usage": USAGE}
     return SimpleNamespace(content=data["content"], to_dict=lambda: json.loads(json.dumps(data)))
 
 
@@ -121,7 +121,7 @@ class Loop(unittest.TestCase):
         sha256 = {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in hashed.items()}
         self.assertEqual(json.loads((self.folder / "run.json").read_text()), {
             "settings": SETTINGS, "sha256": {**sha256, "records": loop.records_sha256(self.records)},
-            "model_served": ["claude-opus-5-5"], "tokens": {"input_tokens": 4000, "output_tokens": 400}})
+            "model_served": ["claude-opus-5-5"], "tokens": {kind: 4 * count for kind, count in USAGE.items()}})
         sent = client.requests[0]  # as run.json says: these settings, the five tools each strict, the instructions
         self.assertEqual({key: sent[key] for key in SETTINGS}, SETTINGS)
         self.assertEqual([(tool["name"], tool["strict"]) for tool in sent["tools"]], [(name, True) for name in FIVE])

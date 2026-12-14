@@ -10,7 +10,9 @@ fails, with the cause in the transcript.
 run() audits every claim of a world and saves the run: `python3 -m agent.loop WORLD NAME`, where WORLD is a
 folder with records/ and claims.json, such as worlds/seed-1. It writes runs/NAME/<claim id>.jsonl, one JSON line
 per message and the finding last, then runs/NAME/run.json, and refuses a NAME that exists. `anthropic` is imported
-only for such a run; the tests pass a stand-in client. A real run costs money.
+only for such a run; the tests pass a stand-in client. A real run costs money. Each request sends the whole
+conversation again, so it asks for prompt caching: the part that the request before held costs less, and the model
+gets the same text. run.json counts the tokens written to the cache and read from it beside the other two counts.
 """
 import hashlib
 import json
@@ -28,6 +30,7 @@ SETTINGS = {  # every setting of the call but the instructions and the messages;
     "output_config": {"effort": "high"},
     "tool_choice": {"type": "auto", "disable_parallel_tool_use": True},
     "tools": tools.DEFINITIONS,
+    "cache_control": {"type": "ephemeral"},  # what the request before held is cached: same text, lower price
 }
 INSTRUCTIONS = Path(__file__).with_name("INSTRUCTIONS.md")
 
@@ -98,7 +101,8 @@ def run(client, world, folder):
     sha256 = {"instructions": _sha256(INSTRUCTIONS.read_bytes()), "tools": _sha256(Path(tools.__file__).read_bytes()),
               "records": records_sha256(world / "records"), "claims": _sha256((world / "claims.json").read_bytes())}
     folder.mkdir(parents=True)  # FileExistsError if the run exists: nothing is overwritten
-    served, tokens = set(), {"input_tokens": 0, "output_tokens": 0}
+    served, tokens = set(), {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0,
+                             "output_tokens": 0}  # input_tokens counts only what was neither written nor read
     for claim in claims:
         with (folder / f"{claim['id']}.jsonl").open("w", encoding="utf-8") as transcript:
             for line in audit(client, instructions, world / "records", claim["text"]):
