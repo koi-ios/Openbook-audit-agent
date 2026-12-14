@@ -20,7 +20,7 @@ Not yet:
 - No model has been called. The agent has audited no claim.
 - The scorer `bench/score.py` is not written.
 - There is no result table. No claim about how well the agent works can be made yet.
-- The real case: 29 claims are drafted from the Apertus 1.0 report. Their answers are drafts that no person has checked.
+- The real case: 29 claims are drafted from the Apertus 1.0 report. Their answers are unchecked drafts.
 
 ## How to use it
 
@@ -45,32 +45,9 @@ Needs Python 3. Run from this folder.
 - `worlds/`, `runs/`: written by the commands above; not in the repository yet.
 - `README.md`: this file.
 
-The planning files `ROOTS.md`, `PLAN.md`, `IMPLEMENTATION.md`, `DECISIONS.md`, `DRIFT.md`, `AGENTS.md` and `CLAUDE.md` are listed in `.gitignore`, as are `prior/` and `.claude/`. They exist in my working folder but are not part of the published repository.
+The planning files `ROOTS.md`, `PLAN.md`, `IMPLEMENTATION.md`, `DECISIONS.md` and `DRIFT.md` are listed in `.gitignore`, as is `prior/`. They exist in my working folder but are not part of the published repository, so `make check` skips the checks that need them.
 
 ## What it cannot do
 
 - It cannot tell whether the records themselves are complete or true. It only checks claims against them.
 - Milestone 1 has twelve synthetic claims. They can show that it works, not how reliable it is.
-
-## Who did what
-
-"I" am the repository's author. The coding agent is Claude Code. `DECISIONS.md` says, row by row, whose each decision was.
-
-### Decided by me
-
-What to build and in what order; the three verdicts and the reasons for "cannot tell"; the lock; the rules for tuning the instructions; three repeats of every scored run; the model; the real case; and the working rules in AGENTS.md. I commit, as the only author.
-
-### Checked by me
-
-(empty)
-
-### Written by the coding agent
-
-Every file in this repository, under my rules and decisions, including the plans, the audit agent's code and instructions, the tests, the drafted claims and draft answers for the real case, and this README.
-
-## How this repository is run
-
-- `ROOTS.md` holds the project description from the posting, word for word. Only I edit it. `make check` verifies that every quote of it in the plan is really in it.
-- `DRIFT.md` holds a check, at each milestone's start and end, that the work still serves the posting.
-- `DECISIONS.md` is an append-only log of decisions, each with its owner.
-- `.claude/settings.json` stops the coding agent from committing, pushing, using `gh` and editing `ROOTS.md`. The Claude Code documentation says such rules are not a security boundary.

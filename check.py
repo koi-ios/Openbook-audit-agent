@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""`make check`: the word and line budgets of AGENTS.md, and the ROOTS.md quotes.
+"""`make check`: the word and line budgets, and the ROOTS.md quotes.
 
 Usage: python3 check.py [folder]   (default: the folder this file is in)
 Prints one PASS, FAIL or SKIP line per check and exits 1 if any check fails.
 Words are counted as `wc -w` counts them: anything between spaces.
+In a copy without ROOTS.md, PLAN.md and DECISIONS.md, such as a clone, the checks that need them are skipped.
 """
 import ast
 import hashlib
@@ -101,7 +102,8 @@ def check_tool_texts(source):
 def check_code_length():
     decisions = read("DECISIONS.md") or ""
     files = [p for p in ROOT.rglob("*") if p.is_file() and (p.suffix in {".py", ".sh"} or p.name == "Makefile")
-             and not SKIP_FOLDERS & set(p.relative_to(ROOT).parts)]
+             and not SKIP_FOLDERS & set(p.relative_to(ROOT).parts)
+             and not any(part.startswith(".") for part in p.relative_to(ROOT).parts)]
     lengths = {str(p.relative_to(ROOT)): len(p.read_text(encoding="utf-8").splitlines()) for p in files}
     unexplained = [name for name, n in lengths.items() if n > CODE_LINES and name not in decisions]
     longest = max(lengths.items(), key=lambda item: item[1], default=("none", 0))
@@ -112,23 +114,28 @@ def check_code_length():
 
 
 roots, plan, instructions = read("ROOTS.md"), read("PLAN.md"), read("agent/INSTRUCTIONS.md")
-line(roots is not None, "ROOTS.md exists")
-if roots is not None:
-    check_roots(roots)
-line(plan is not None, "PLAN.md exists")
-if plan is not None and roots is not None:
-    check_plan(plan, roots)
+planning = roots is not None or plan is not None or read("DECISIONS.md") is not None  # False in a clone
+if planning:
+    line(roots is not None, "ROOTS.md exists")
+    if roots is not None:
+        check_roots(roots)
+    line(plan is not None, "PLAN.md exists")
+    if plan is not None and roots is not None:
+        check_plan(plan, roots)
+else:
+    line(None, "plan budgets, ROOTS.md quotes and code length: the planning files are not in this copy")
 line(instructions is not None, "agent/INSTRUCTIONS.md exists")
 if instructions is not None:
     check_instructions(instructions)
 build_plan, tools = read("IMPLEMENTATION.md"), read("agent/tools.py")
-if build_plan is None:
-    line(None, f"IMPLEMENTATION.md words (limit {BUILD_PLAN_WORDS}): the file does not exist")
-else:
+if build_plan is not None:
     line(len(build_plan.split()) <= BUILD_PLAN_WORDS, f"IMPLEMENTATION.md words: {len(build_plan.split())} (limit {BUILD_PLAN_WORDS})")
+elif planning:
+    line(None, f"IMPLEMENTATION.md words (limit {BUILD_PLAN_WORDS}): the file does not exist")
 if tools is None:
     line(None, f"agent/tools.py tool descriptions and refusal texts (limit {TOOL_TEXT_WORDS} words): agent/tools.py does not exist yet")
 else:
     check_tool_texts(tools)
-check_code_length()
+if planning:
+    check_code_length()
 sys.exit(1 if failed else 0)
