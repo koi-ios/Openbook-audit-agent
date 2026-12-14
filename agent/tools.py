@@ -1,11 +1,11 @@
-"""The audit agent's five tools (PLAN.md A.2), the checks on a finding (A.4) and the lock (A.10).
+"""The audit agent's five tools, the checks on a finding and the lock.
 
 Every tool that reads takes `root`, the records folder, as its first argument: the loop fills it in
 and the model never sees it. No tool writes. A path is followed through links and refused unless it
-leads to a record or folder inside `root`; a name that starts with a dot is not a record (DECISIONS.md
-row 57), and calculate refuses what gives no number (row 55). A tool returns data, or {"refused": [texts]}.
-Every text the model reads is a value of DESCRIPTIONS or REFUSALS, whose words `make check` counts (A.8).
-DEFINITIONS is what the loop sends the model: the five tools, each with `strict: true` (A.9).
+leads to a record or folder inside `root`; a name that starts with a dot is not a record,
+and calculate refuses what gives no number. A tool returns data, or {"refused": [texts]}.
+Every text the model reads is a value of DESCRIPTIONS or REFUSALS, whose words `make check` counts.
+DEFINITIONS is what the loop sends the model: the five tools, each with `strict: true`.
 """
 import ast
 import operator
@@ -30,7 +30,7 @@ REFUSALS = {
     "quote": "No such record, line, or exact quote on that line.",
 }
 VERDICTS = ["confirmed", "does_not_match", "cannot_tell"]
-REASONS = ["no_record_found", "record_lacks_field", "records_disagree", "claim_too_vague"]  # the agent's (A.5)
+REASONS = ["no_record_found", "record_lacks_field", "records_disagree", "claim_too_vague"]  # the agent's
 
 TEXT, INTEGER = {"type": "string"}, {"type": "integer"}
 QUOTE = {"type": "object", "properties": {"record": TEXT, "line": INTEGER, "quote": TEXT},
@@ -55,7 +55,7 @@ DEFINITIONS = [
 
 def _inside(root, name):
     """The path `name` in the records folder, links followed; None if it leads outside the folder or to a name
-    that starts with a dot, which is not a record (DECISIONS.md row 57)."""
+    that starts with a dot, which is not a record."""
     top = Path(root).resolve()
     path = (top / name).resolve()
     if not path.is_relative_to(top) or any(part.startswith(".") for part in path.relative_to(top).parts):
@@ -146,7 +146,7 @@ def calculate(expression):
 
 def hand_in_finding(root, verdict, evidence, other_explanations="", not_checked="",
                     cannot_tell_reason="", would_settle="", instruction_text=()):
-    """Accepts a finding only if every rule of A.4 holds. It checks that the evidence is real, never the verdict."""
+    """Accepts a finding only if every rule below holds. It checks that the evidence is real, never the verdict."""
     complete = {
         "verdict": verdict in VERDICTS,
         "evidence": bool(evidence) or verdict == "cannot_tell",

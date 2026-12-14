@@ -1,6 +1,6 @@
-"""bench/generate.py (PLAN.md C), on seed 0 written to a temporary folder: each change is keyed to one claim and
-touches no field another claim needs; one seed gives the same bytes twice; claims.json holds ids and texts only
-(DECISIONS.md rows 54 c and 58)."""
+"""bench/generate.py, on seed 0 written to a temporary folder: each change is keyed to one claim and
+touches no field another claim needs; one seed gives the same bytes twice;
+claims.json holds ids and texts only."""
 import json
 import tempfile
 import unittest
@@ -76,7 +76,7 @@ class Generate(unittest.TestCase):
             first, second = files(self.root), files(again)
             self.assertEqual(first.keys(), second.keys())
             for name in first:
-                if not name.endswith("report.md"):  # no test reads the report (DRIFT.md, check 3)
+                if not name.endswith("report.md"):  # no test reads the report
                     self.assertEqual(first[name].read_bytes(), second[name].read_bytes(), name)
         self.assertEqual([sorted(claim) for claim in self.claims], [["id", "text"]] * 12)
         self.assertEqual([claim["id"] for claim in self.claims], list(range(1, 13)))

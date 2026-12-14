@@ -1,16 +1,16 @@
-"""The audit agent's loop (PLAN.md A.1 step 1, A.5, A.9, A.10).
+"""The audit agent's loop.
 
 audit() takes one claim to a finding or a stop. The model gets the instructions, the five tools of agent/tools.py
 and nothing else, and the claim verbatim as the first message. Each reply goes back into the conversation exactly
 as the client returned it, thinking blocks included; the loop runs the one tool it calls and sends the result back
 as JSON. The claim ends when a hand-in is accepted, or the loop ends it as cannot_tell: out_of_steps after
 MAX_STEPS tool calls, or other when a reply has no tool call (a refusal included), the API call fails or the tool
-fails, with the cause in the transcript (A.5).
+fails, with the cause in the transcript.
 
-run() audits every claim of a world and saves the run (A.9): `python3 -m agent.loop WORLD NAME`, where WORLD is a
+run() audits every claim of a world and saves the run: `python3 -m agent.loop WORLD NAME`, where WORLD is a
 folder with records/ and claims.json, such as worlds/seed-1. It writes runs/NAME/<claim id>.jsonl, one JSON line
 per message and the finding last, then runs/NAME/run.json, and refuses a NAME that exists. `anthropic` is imported
-only for such a run; the tests pass a stand-in client (DECISIONS.md rows 37 and 38). A real run costs money.
+only for such a run; the tests pass a stand-in client. A real run costs money.
 """
 import hashlib
 import json
@@ -20,8 +20,8 @@ from pathlib import Path
 
 from agent import tools
 
-MAX_STEPS = 20  # tool calls per claim (A.5)
-SETTINGS = {  # every setting of the call but the instructions and the messages; fixed, and written to run.json (A.9)
+MAX_STEPS = 20  # tool calls per claim
+SETTINGS = {  # every setting of the call but the instructions and the messages; fixed, and written to run.json
     "model": "claude-opus-5-5",
     "max_tokens": 16000,
     "thinking": {"type": "adaptive", "display": "summarized"},
@@ -38,7 +38,7 @@ def _sha256(data):
 
 def records_sha256(records):
     """One sha256 for the records: of the lines `<sha256 of the file>  <name>`, in name order, as `shasum -a 256`
-    prints them. A name that starts with a dot is not a record and is left out (DECISIONS.md row 57)."""
+    prints them. A name that starts with a dot is not a record and is left out."""
     records, listing = Path(records), ""
     for name in sorted(path.relative_to(records).as_posix() for path in records.rglob("*") if path.is_file()):
         if not any(part.startswith(".") for part in name.split("/")):
@@ -47,13 +47,13 @@ def records_sha256(records):
 
 
 def _stop(claim, reason, cause):
-    """The finding when the loop ends a claim: cannot_tell, with the loop's reason and the cause (A.5)."""
+    """The finding when the loop ends a claim: cannot_tell, with the loop's reason and the cause."""
     return {"finding": {"claim": claim, "verdict": "cannot_tell", "cannot_tell_reason": reason, "cause": cause}}
 
 
 def audit(client, instructions, records, claim):
     """Takes one claim to a finding or a stop, and yields each line of its transcript as it happens: the claim,
-    each reply as received, each tool result as sent, and last the finding, to which the loop adds the claim (A.4)."""
+    each reply as received, each tool result as sent, and last the finding, to which the loop adds the claim."""
     five_tools = {  # the records folder filled in: the model never sees it
         "list_records": partial(tools.list_records, records),
         "search_records": partial(tools.search_records, records),
@@ -91,7 +91,7 @@ def audit(client, instructions, records, claim):
 
 
 def run(client, world, folder):
-    """Audits every claim of `world` in order and saves the run in `folder`, which must not exist yet (A.9)."""
+    """Audits every claim of `world` in order and saves the run in `folder`, which must not exist yet."""
     world, folder = Path(world), Path(folder)
     claims = json.loads((world / "claims.json").read_text(encoding="utf-8"))
     instructions = INSTRUCTIONS.read_text(encoding="utf-8")
@@ -113,7 +113,7 @@ def run(client, world, folder):
 
 def main():
     world, name = sys.argv[1:]
-    import anthropic  # only for a real run (DECISIONS.md row 38)
+    import anthropic  # only for a real run
     run(anthropic.Anthropic(), world, Path("runs") / name)
 
 

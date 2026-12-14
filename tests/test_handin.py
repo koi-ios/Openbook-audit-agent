@@ -1,4 +1,4 @@
-"""hand_in_finding (PLAN.md A.1 step 7, A.4): fake record, fake quote, wrong line, missing field are refused."""
+"""hand_in_finding: fake record, fake quote, wrong line, missing field are refused."""
 import tempfile
 import unittest
 from pathlib import Path

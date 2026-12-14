@@ -1,4 +1,4 @@
-"""list_records, search_records, open_record (PLAN.md A.1 steps 2 to 4, A.2), on a folder built here."""
+"""list_records, search_records, open_record, on a folder built here."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,14 +51,14 @@ class Tools(unittest.TestCase):
         self.assertEqual((rest["length"], len(rest["lines"]), rest["lines"][250]), (250, 50, "line 250"))
 
     def test_a_record_or_folder_that_does_not_exist_is_refused(self):
-        # DECISIONS.md row 55: refused like a path outside the records, and the claim goes on.
+        # Refused like a path outside the records, and the claim goes on.
         refused = {"refused": [tools.REFUSALS["path"]]}
         self.assertEqual(tools.open_record(self.root, "slurm/job-4103.log"), refused)
         self.assertEqual(tools.list_records(self.root, "evals"), refused)
         self.assertEqual(tools.search_records(self.root, "pre-a", "evals"), refused)
 
     def test_a_name_that_starts_with_a_dot_is_not_a_record(self):
-        # DECISIONS.md row 57: passed by, and refused like a record that does not exist.
+        # Passed by, and refused like a record that does not exist.
         (self.root / ".DS_Store").write_bytes(bytes(range(256)))  # not text, like the file Finder writes
         (self.root / "wandb/.hidden").mkdir()
         (self.root / "wandb/.hidden/pre-a.txt").write_text("pre-a\n", encoding="utf-8")

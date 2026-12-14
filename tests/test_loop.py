@@ -1,4 +1,4 @@
-"""The loop (PLAN.md A.1 step 1, A.5, A.9), on a scripted stand-in and a small world built here (rows 34, 37)."""
+"""The loop, on a scripted stand-in and a small world built here."""
 import hashlib
 import itertools
 import json
@@ -35,7 +35,7 @@ def reply(*content, stop_reason="tool_use"):
 
 
 class StandIn:
-    """The scripted stand-in for the client (A.1): gives the replies in order, raises one that is an exception,
+    """The scripted stand-in for the client: gives the replies in order, raises one that is an exception,
     and keeps each request with its messages as they were when sent."""
     def __init__(self, *replies):
         self.replies, self.requests = list(replies), []
@@ -85,7 +85,7 @@ class Loop(unittest.TestCase):
 
     def test_the_loop_ends_a_claim_as_other_with_the_cause(self):
         (self.records / "run.bin").write_bytes(bytes(range(256)))  # not text: open_record raises
-        causes = {  # _lines is in agent/tools.py but is not one of the five tools: the loop runs only those (A.10)
+        causes = {  # _lines is in agent/tools.py but is not one of the five tools: the loop runs only those
             "no tool call: stop_reason end_turn": reply({"type": "text", "text": "Done."}, stop_reason="end_turn"),
             "no tool call: stop_reason refusal": reply(stop_reason="refusal"),
             "API error: ConnectionError: no network": ConnectionError("no network"),
@@ -137,7 +137,7 @@ class Loop(unittest.TestCase):
         self.assertEqual([(path.name, path.read_text()) for path in self.folder.iterdir()], [("run.json", "{}\n")])
 
     def test_the_records_hash_leaves_out_a_name_that_starts_with_a_dot(self):
-        before = loop.records_sha256(self.records)  # DECISIONS.md row 57
+        before = loop.records_sha256(self.records)
         (self.records / ".DS_Store").write_bytes(bytes(range(256)))
         (self.records / "wandb/.hidden").mkdir()
         (self.records / "wandb/.hidden/notes.txt").write_text("pre-a\n", encoding="utf-8")

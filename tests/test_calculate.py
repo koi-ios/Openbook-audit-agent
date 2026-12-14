@@ -1,4 +1,4 @@
-"""calculate (PLAN.md A.1 step 5, A.2): round(18.5) gives 19; a name is refused."""
+"""calculate: round(18.5) gives 19; a name is refused."""
 import unittest
 
 from agent import tools
@@ -16,7 +16,7 @@ class Calculate(unittest.TestCase):
         self.assertEqual(tools.calculate("round(1.005, 2)"), 1.01)
 
     def test_round_to_the_digits_of_the_claim(self):
-        # The hard case of A.6: a record's 0.7134 against a claim of 71.3.
+        # A hard case: a record's 0.7134 against a claim of 71.3.
         self.assertEqual(tools.calculate("round(0.7134 * 100, 1)"), 71.3)
 
     def test_arithmetic_abs_min_max(self):
@@ -28,7 +28,7 @@ class Calculate(unittest.TestCase):
                 self.assertEqual(tools.calculate(expression), REFUSED)
 
     def test_what_gives_no_number_is_refused(self):
-        # DECISIONS.md row 55: refused with the text for a name, and the claim goes on.
+        # Refused with the text for a name, and the claim goes on.
         for expression in ["71.34 %", "1 / 0", "round(1, 2, 3)"]:
             with self.subTest(expression=expression):
                 self.assertEqual(tools.calculate(expression), REFUSED)

@@ -28,7 +28,7 @@ Needs Python 3. Run from this folder.
 
 | Command | What it does | State |
 |---|---|---|
-| `make check` | Checks the word and line budgets and runs the tests. | Works. |
+| `make check` | Checks the budgets of the agent's instructions and tool texts and runs the tests. | Works. |
 | `python3 bench/generate.py --seed N` | Writes a synthetic world to `worlds/seed-N/` (records, report, claims) and its key to `keys/seed-N/`. | Works. |
 | `python3 -m agent.loop worlds/seed-N NAME` | Audits every claim of the world and saves transcripts to `runs/NAME/`. | Written, never run for real. Needs `pip install anthropic` and an API key. Calls a paid model. |
 | `python3 bench/score.py` | Scores a run against the key. | Not built. |
@@ -44,8 +44,6 @@ Needs Python 3. Run from this folder.
 - `check.py`, `Makefile`: `make check`.
 - `worlds/`, `runs/`: written by the commands above; not in the repository yet.
 - `README.md`: this file.
-
-The planning files `ROOTS.md`, `PLAN.md`, `IMPLEMENTATION.md`, `DECISIONS.md` and `DRIFT.md` are listed in `.gitignore`, as is `prior/`. They exist in my working folder but are not part of the published repository, so `make check` skips the checks that need them.
 
 ## What it cannot do
 

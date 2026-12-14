@@ -1,9 +1,9 @@
-"""Writes one synthetic world and its key (PLAN.md B and C): python3 bench/generate.py --seed N.
+"""Writes one synthetic world and its key: python3 bench/generate.py --seed N.
 
 First a consistent world: three runs of one model (pre-a; pre-b, which resumes from it and diverges; pre-c, the
 restart), their run logs, job logs and evaluations, the decision to restart, and twelve claims, all true but the
 vague one. Then each planted change is made, in a claim or in a record, and stored in the key entry of the one
-claim it turns. The seed draws the numbers and the order of the claims, nothing else (DECISIONS.md row 58).
+claim it turns. The seed draws the numbers and the order of the claims, nothing else.
 The world goes to worlds/seed-N/ (records/, report.md, claims.json); the key and the log go to keys/seed-N/.
 """
 import argparse
@@ -89,7 +89,7 @@ def world(seed):
         "decision_reason": f"pre-b diverged (loss NaN at step {crash})", "drop_dataset": "D3",
         "restart_from_step": "40000", "learning_rate": "half of the previous value", "restart_run": "pre-c"}
 
-    # The twelve claims of PLAN.md C, with what each needs, by record, and its planted change.
+    # The twelve claims, with what each needs, by record, and its planted change.
     pre_a, pre_b, pre_c, issue = "wandb/pre-a.json", "wandb/pre-b.json", "wandb/pre-c.json", "issues/12.md"
     tokens_a, tokens_c = billions(records[pre_a]["tokens"]), billions(records[pre_c]["tokens"])
     evaluation = "The final checkpoint of pre-c scores {} on {}."

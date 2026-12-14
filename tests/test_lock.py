@@ -1,4 +1,4 @@
-"""The lock (PLAN.md A.10): what agent/tools.py imports, the write test and the read test."""
+"""The lock: what agent/tools.py imports, the write test and the read test."""
 import ast
 import hashlib
 import tempfile
