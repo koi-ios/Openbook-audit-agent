@@ -1,51 +1,45 @@
 # An audit agent for claims about a model release
 
-## What it is
+The audit agent takes one claim about a model release, such as "Run pre-a used 32 nodes", and checks it against the release's records. It can only read. It has five tools: list, search and open records, calculate, and hand in a finding. A finding is confirmed, does not match or cannot tell, with the record lines it rests on.
 
-The audit agent is an AI agent that checks one claim about a model release, such as "run pre-c trained on 126B tokens". It reads the release's records with five read-only tools: list, search, open, calculate, and hand in. It hands in one of three verdicts, confirmed, does not match or cannot tell, with the record lines it relied on.
+It is tested first on synthetic records with planted errors, then on real ones. Its instructions are one page: `agent/INSTRUCTIONS.md`.
 
-It is tested first on synthetic records with planted errors, where each right answer is known, and later on real records.
+## Quick start
 
-## Where it stands
+Use Python 3.10 or later (3.13 is tested). Nothing needs to be installed.
 
-On 2026-12-13, milestone 1 (synthetic records) is half built.
+```bash
+make check
+```
 
-Works today:
-- The five tools and the checks on a hand-in (`agent/tools.py`).
-- The loop that takes one claim to a finding (`agent/loop.py`), tested only with a scripted stand-in for the model.
-- The generator of a synthetic world and its key (`bench/generate.py`).
-- `make check`: budgets and 31 tests (MEASURED, n=1 run of `make check`).
+This runs the tests and checks the word limits of the agent's instructions and tool texts. It needs no API key and calls no model.
 
-Not yet:
-- No model has been called. The agent has audited no claim.
-- The scorer `bench/score.py` is not written.
-- There is no result table. No claim about how well the agent works can be made yet.
-- The real case: 29 claims are drafted from the Apertus 1.0 report. Their answers are unchecked drafts.
+## Run an audit
 
-## How to use it
+From the top of the repository, with a new seed `N` and a new run name `NAME`:
 
-Needs Python 3. Run from this folder.
+```bash
+python3 bench/generate.py --seed N
+shasum -a 256 keys/seed-N/key.json > keys/seed-N/key.sha256
+pip install anthropic
+python3 -m agent.loop worlds/seed-N NAME
+python3 bench/score.py worlds/seed-N NAME
+```
 
-| Command | What it does | State |
-|---|---|---|
-| `make check` | Checks the budgets of the agent's instructions and tool texts and runs the tests. | Works. |
-| `python3 bench/generate.py --seed N` | Writes a synthetic world to `worlds/seed-N/` (records, report, claims) and its key to `keys/seed-N/`. | Works. |
-| `python3 -m agent.loop worlds/seed-N NAME` | Audits every claim of the world and saves transcripts to `runs/NAME/`. | Written, never run for real. Needs `pip install anthropic` and an API key. Calls a paid model. |
-| `python3 bench/score.py` | Scores a run against the key. | Not built. |
-| `make m1` | Scores milestone 1 runs. | Not built. |
+`generate.py` writes a synthetic world to `worlds/seed-N/` (records, a short report and twelve claims, with planted errors) and its answer key to `keys/seed-N/`. The same seed gives the same world. `shasum` records the key's hash before the first run. The scorer refuses a key that has changed.
 
-## What is where
+`agent.loop` audits each claim and saves the transcripts in `runs/NAME/`. Only this step calls a model (`claude-opus-5-5`), so it costs money. It needs the `anthropic` package (2.20.0 is tested) and an API key in `ANTHROPIC_API_KEY`.
 
-- `agent/`: the audit agent. `INSTRUCTIONS.md` (its instructions), `tools.py` (its five tools), `loop.py` (its loop).
-- `bench/`: `generate.py`, the synthetic world and key generator.
-- `tests/`: six test files for the files above.
-- `real/apertus-1.0/claims.json`: the 29 claims of the real case.
-- `keys/`: answer keys. `keys/apertus-1.0/draft.json` is git-ignored and is not a key.
-- `check.py`, `Makefile`: `make check`.
-- `worlds/`, `runs/`: written by the commands above; not in the repository yet.
-- `README.md`: this file.
+`score.py` compares the findings with the key and prints the score. Give it several run names to see the spread between runs.
 
-## What it cannot do
+## Status
 
-- It cannot tell whether the records themselves are complete or true. It only checks claims against them.
-- Milestone 1 has twelve synthetic claims. They can show that it works, not how reliable it is.
+On 14 December 2026:
+
+- Synthetic records: the worlds, keys and saved runs of seeds 0 and 1 are in the repository. `make m1` scores the three runs of the twelve seed 1 claims. MEASURED, in each of the 3 runs: the agent caught 4 of 4 planted errors and accused none of the 4 claims that the records confirm. Two of the 12 claims failed in every run: it called one true claim false, where the run log contradicts the decision record, and on a vague claim it gave the key's verdict with another reason.
+- Real records: 29 claims from the Apertus 1.0 technical report are drafted in `real/apertus-1.0/claims.json`. None has a checked answer, and the agent has not run on them.
+
+## Limits
+
+- The agent cannot tell whether the records themselves are complete or true. It only checks claims against them.
+- A world has twelve claims. That can show that the agent works, not how reliable it is.

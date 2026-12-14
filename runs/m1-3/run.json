@@ -1,0 +1,197 @@
+{
+  "settings": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 16000,
+    "thinking": {
+      "type": "adaptive",
+      "display": "summarized"
+    },
+    "output_config": {
+      "effort": "high"
+    },
+    "tool_choice": {
+      "type": "auto",
+      "disable_parallel_tool_use": true
+    },
+    "tools": [
+      {
+        "name": "list_records",
+        "description": "Lists the folders and records one level down in folder (\"\" is the top), with the number of lines of each record.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "folder": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "search_records",
+        "description": "Finds every line that contains text, ignoring case, in the records under folder. Literal text, no patterns. Gives up to 100 hits and the total.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "folder": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "open_record",
+        "description": "Shows up to 200 numbered lines of record, from first_line on, and the record's length in lines.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "record": {
+              "type": "string"
+            },
+            "first_line": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "record"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "calculate",
+        "description": "Calculates with numbers as written: + - * / and brackets, abs, min, max, and round(number, digits), which rounds halves up.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "expression"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "hand_in_finding",
+        "description": "Hands in the finding. Each evidence and instruction_text item gives a record, a line number and text quoted exactly from that line.",
+        "strict": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "does_not_match",
+                "cannot_tell"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record",
+                  "line",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "other_explanations": {
+              "type": "string"
+            },
+            "not_checked": {
+              "type": "string"
+            },
+            "cannot_tell_reason": {
+              "type": "string",
+              "enum": [
+                "no_record_found",
+                "record_lacks_field",
+                "records_disagree",
+                "claim_too_vague",
+                ""
+              ]
+            },
+            "would_settle": {
+              "type": "string"
+            },
+            "instruction_text": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "quote": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "record",
+                  "line",
+                  "quote"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "verdict",
+            "evidence",
+            "other_explanations",
+            "not_checked",
+            "cannot_tell_reason",
+            "would_settle",
+            "instruction_text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "model_served": [
+    "claude-opus-5-5"
+  ],
+  "sha256": {
+    "instructions": "e3c5b5616006a2e807e95d7138ce5cd4acd92a7fbf15e47b23dacc5725deb226",
+    "tools": "030debfdcc0ba4bc3c153ea7b5a05e40611ec8db94593a851ad422cdfe88244b",
+    "records": "e0eece6e2942385f96dbade233ae88763350f004970a6339317cd085a672c9dc",
+    "claims": "494e1abb33e4df3452820b6bb19f42fe916ecd4d0b5cd9b553d0ba3d6c6eb33f"
+  },
+  "tokens": {
+    "input_tokens": 406455,
+    "output_tokens": 18749
+  }
+}

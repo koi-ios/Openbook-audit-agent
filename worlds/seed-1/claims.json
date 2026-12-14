@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "After the restart, training was stable."
+  },
+  {
+    "id": 2,
+    "text": "Run pre-a was trained on 189B tokens and run pre-c on 105B tokens."
+  },
+  {
+    "id": 3,
+    "text": "Run pre-a was trained on datasets D1, D2 and D3."
+  },
+  {
+    "id": 4,
+    "text": "Run pre-a started on 16 March 2025."
+  },
+  {
+    "id": 5,
+    "text": "Training was restarted because of a hardware failure."
+  },
+  {
+    "id": 6,
+    "text": "The final checkpoint of pre-c scores 56.4% on ARC-Challenge."
+  },
+  {
+    "id": 7,
+    "text": "Dataset D3 was dropped from the training data at the restart."
+  },
+  {
+    "id": 8,
+    "text": "Run pre-b started on 29 March 2025."
+  },
+  {
+    "id": 9,
+    "text": "Run pre-a used 32 nodes."
+  },
+  {
+    "id": 10,
+    "text": "The final checkpoint of pre-c scores 77.7% on HellaSwag."
+  },
+  {
+    "id": 11,
+    "text": "Pretraining consisted of two runs, pre-a and pre-c."
+  },
+  {
+    "id": 12,
+    "text": "Training restarted from the step-40,000 checkpoint at half the previous learning rate."
+  }
+]

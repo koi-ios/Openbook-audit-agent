@@ -1,0 +1,12 @@
+{
+  "name": "pre-b",
+  "datasets": ["D1", "D2", "D3"],
+  "learning_rate": 0.0003,
+  "job_id": 4102,
+  "nodes": 96,
+  "resumed_from": "7a02f7c1bd87",
+  "tokens": 36087791616,
+  "state": "crashed",
+  "checkpoint_step": 40000,
+  "checkpoint_sha": "95585ba91faf"
+}

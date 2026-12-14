@@ -1,0 +1,12 @@
+{
+  "name": "pre-c",
+  "datasets": ["D1", "D2", "D3"],
+  "learning_rate": 0.00015,
+  "job_id": 4103,
+  "nodes": 96,
+  "resumed_from": "95585ba91faf",
+  "tokens": 251658240000,
+  "state": "finished",
+  "checkpoint_step": 100000,
+  "checkpoint_sha": "e87ae443df78"
+}

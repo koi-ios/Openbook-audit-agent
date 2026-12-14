@@ -1,0 +1,5 @@
+JobName=pre-c
+JobId=4103
+NumNodes=96
+StartTime=2025-04-04T09:00:00
+State=COMPLETED
