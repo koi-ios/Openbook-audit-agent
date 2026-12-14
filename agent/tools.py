@@ -35,9 +35,10 @@ REASONS = ["no_record_found", "record_lacks_field", "records_disagree", "claim_t
 TEXT, INTEGER = {"type": "string"}, {"type": "integer"}
 QUOTE = {"type": "object", "properties": {"record": TEXT, "line": INTEGER, "quote": TEXT},
          "required": ["record", "line", "quote"], "additionalProperties": False}
+# A finding gives every field. A field its verdict does not use may be empty, so "" is an allowed reason.
 FINDING = {"verdict": {"type": "string", "enum": VERDICTS}, "evidence": {"type": "array", "items": QUOTE},
            "other_explanations": TEXT, "not_checked": TEXT,
-           "cannot_tell_reason": {"type": "string", "enum": REASONS}, "would_settle": TEXT,
+           "cannot_tell_reason": {"type": "string", "enum": REASONS + [""]}, "would_settle": TEXT,
            "instruction_text": {"type": "array", "items": QUOTE}}
 DEFINITIONS = [
     {"name": name, "description": DESCRIPTIONS[name], "strict": True,
@@ -48,7 +49,7 @@ DEFINITIONS = [
         ("search_records", {"text": TEXT, "folder": TEXT}, ["text"]),
         ("open_record", {"record": TEXT, "first_line": INTEGER}, ["record"]),
         ("calculate", {"expression": TEXT}, ["expression"]),
-        ("hand_in_finding", FINDING, ["verdict", "evidence", "not_checked"]),
+        ("hand_in_finding", FINDING, list(FINDING)),
     ]
 ]
 

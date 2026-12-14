@@ -1,4 +1,4 @@
-"""hand_in_finding: fake record, fake quote, wrong line, missing field are refused."""
+"""hand_in_finding: every field is required; fake record, fake quote, wrong line, missing field are refused."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +10,19 @@ FINDING = {"verdict": "does_not_match", "evidence": [LINE_2],
            "other_explanations": "the report may count only finished runs", "not_checked": "the job log of pre-b"}
 NOT_REAL = tools.REFUSALS["quote"]
 MISSING = tools.REFUSALS["field"]
+DEFINITION = next(tool for tool in tools.DEFINITIONS if tool["name"] == "hand_in_finding")["input_schema"]
+WHOLE = {  # a finding of each verdict with every field; a field the verdict does not use is empty
+    "confirmed": {"verdict": "confirmed", "evidence": [LINE_2], "other_explanations": "",
+                  "not_checked": "the job log of pre-b", "cannot_tell_reason": "", "would_settle": "",
+                  "instruction_text": []},
+    "does_not_match": {"verdict": "does_not_match", "evidence": [LINE_2],
+                       "other_explanations": "the report may count only finished runs",
+                       "not_checked": "the job log of pre-b", "cannot_tell_reason": "", "would_settle": "",
+                       "instruction_text": []},
+    "cannot_tell": {"verdict": "cannot_tell", "evidence": [], "other_explanations": "",
+                    "not_checked": "the job log of pre-b", "cannot_tell_reason": "no_record_found",
+                    "would_settle": "the job log of pre-b", "instruction_text": []},
+}
 
 
 class HandIn(unittest.TestCase):
@@ -61,6 +74,26 @@ class HandIn(unittest.TestCase):
         for changes, field in cases:
             with self.subTest(changes=changes):
                 self.assertEqual(self.hand_in(**changes), {"refused": [f"{field}: {MISSING}"]})
+
+    def test_every_field_of_a_finding_is_required(self):
+        self.assertEqual(DEFINITION["required"], list(DEFINITION["properties"]))
+        self.assertEqual(DEFINITION["properties"]["cannot_tell_reason"]["enum"], tools.REASONS + [""])
+        for verdict, finding in WHOLE.items():
+            with self.subTest(verdict=verdict):
+                self.assertEqual(sorted(finding), sorted(DEFINITION["required"]))
+
+    def test_a_finding_of_each_verdict_with_every_field_is_accepted(self):
+        for verdict, finding in WHOLE.items():
+            with self.subTest(verdict=verdict):
+                self.assertEqual(tools.hand_in_finding(self.root, **finding), {"accepted": True})
+
+    def test_an_empty_field_the_verdict_needs_is_refused(self):
+        cases = [("cannot_tell", "cannot_tell_reason"), ("cannot_tell", "would_settle"),
+                 ("does_not_match", "other_explanations")]
+        for verdict, field in cases:
+            with self.subTest(verdict=verdict, field=field):
+                self.assertEqual(tools.hand_in_finding(self.root, **{**WHOLE[verdict], field: ""}),
+                                 {"refused": [f"{field}: {MISSING}"]})
 
     def test_instruction_text_passes_the_evidence_check(self):
         self.assertEqual(self.hand_in(instruction_text=[LINE_2]), {"accepted": True})
